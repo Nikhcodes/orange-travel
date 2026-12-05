@@ -23,12 +23,11 @@ from pydantic import BaseModel, Field
 from src import config
 from src.data_loader import load_tours
 from src.dialogue import Conversation, ConversationState
-from src.illustrations import destination_svg
 
 SESSION_TTL = 60 * 60          # 1 hour
 MAX_SESSIONS = 5000
 MAX_MESSAGE_LENGTH = 500
-ILLUSTRATION_STYLE = {"Stad & omgeving": "Stad", "Binnenland & natuur": "Natuur", "Rondreis": "Natuur"}
+EMPTY_TOUR_IMAGE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"></svg>'
 
 app = FastAPI(title="Orange Travel – Sabi", version="2.0.0", docs_url="/api/docs", redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["*"])
@@ -120,9 +119,8 @@ def illustration(tour_id: str) -> Response:
         photo = config.TOUR_IMAGES_DIR / f"{tour_id}.{ext}"
         if photo.exists():
             return FileResponse(photo)
-    style = ILLUSTRATION_STYLE[match.iloc[0][config.COL_TYPE]]
-    svg = destination_svg(f"{tour_id}-{style}", style)
-    return Response(svg, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
+    return Response(EMPTY_TOUR_IMAGE, media_type="image/svg+xml",
+                    headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/")

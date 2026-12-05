@@ -272,7 +272,7 @@ def tab_tours(tour_df: pd.DataFrame) -> None:
                            "`uv run python -m scripts.tune_weights` vóór je nieuwe cijfers rapporteert.")
     st.divider()
     st.markdown("#### Foto per tour")
-    st.caption("Zonder foto toont Sabi een eigen illustratie. Gebruik alleen foto's waarvoor jullie toestemming hebben.")
+    st.caption("Zonder foto blijft het beeldvlak leeg. Gebruik alleen foto's waarvoor jullie toestemming hebben.")
     choice = st.selectbox("Tour", tour_df[config.COL_NAME])
     tour_id = tour_df.loc[tour_df[config.COL_NAME] == choice, config.COL_ID].iloc[0]
     current = next((p for p in config.TOUR_IMAGES_DIR.glob(f"{tour_id}.*")), None) if config.TOUR_IMAGES_DIR.exists() else None

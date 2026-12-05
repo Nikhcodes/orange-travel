@@ -89,7 +89,7 @@ Voeg voorbeeldzinnen toe aan `data/intents.csv` (kolommen `tekst,intent`) en bek
 Voeg een rij toe aan `data/knowledge_base.csv` met de kolommen `onderwerp, trefwoorden, antwoord, bron`. De bron **moet** een pagina op orangesuriname.com zijn; de tests controleren dat.
 
 ### Een foto bij een tour
-Dashboard → *Tours beheren* → *Foto per tour*. De foto komt in `assets/tours/`. Gebruik alleen foto's waarvoor toestemming is.
+Dashboard → *Tours beheren* → *Foto per tour*. De foto komt in `assets/tours/`. Zonder foto blijft het beeldvlak leeg. Gebruik alleen foto's waarvoor toestemming is.
 
 ---
 

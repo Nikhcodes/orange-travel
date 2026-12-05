@@ -19,13 +19,22 @@ def test_message_length_is_limited():
     assert client.post("/api/chat", json={"message": "x" * 600}).status_code == 422
 
 
-def test_widget_demo_and_illustrations_are_served():
+def test_widget_demo_and_tour_images_are_served(monkeypatch, tmp_path):
     assert "OrangeSabi" in client.get("/widget/sabi.js").text
     assert client.get("/widget/sabi.css").status_code == 200
     assert "sabi.js" in client.get("/demo").text
-    assert client.get("/api/illustration/T01.svg").headers["content-type"].startswith("image/svg")
+    blank = client.get("/api/illustration/T01.svg")
+    assert blank.headers["content-type"].startswith("image/svg")
+    assert blank.text == '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"></svg>'
     assert client.get("/api/illustration/NOPE.svg").status_code == 404
     assert len(client.get("/api/tours").json()) == 42
+
+    photo = tmp_path / "T01.jpg"
+    photo.write_bytes(b"custom tour photo")
+    monkeypatch.setattr("src.api.config.TOUR_IMAGES_DIR", tmp_path)
+    uploaded = client.get("/api/illustration/T01.svg")
+    assert uploaded.content == b"custom tour photo"
+    assert uploaded.headers["content-type"].startswith("image/jpeg")
 
 
 def test_cors_and_private_network_preflight():
