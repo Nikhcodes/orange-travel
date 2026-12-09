@@ -18,14 +18,13 @@
   .top img { height:62px; }
   nav { display:flex; gap:22px; font-weight:650; font-size:15px; }
   nav a { text-decoration:none; } nav a:hover { color:var(--orange); }
-  .hero { position:relative; overflow:hidden; color:#fff; background:linear-gradient(180deg,#153147 0%,#2b5175 55%,#d9783a 100%); }
+  .hero { position:relative; overflow:hidden; color:#fff; background:linear-gradient(rgba(21,49,71,.58),rgba(21,49,71,.58)),url("/assets/home.jpg") center / cover no-repeat; }
   .hero .wrap { padding-top:64px; padding-bottom:120px; position:relative; z-index:2; }
   .hero h1 { font-size:44px; line-height:1.08; margin:0 0 14px; max-width:620px; letter-spacing:-.02em; }
   .hero p { font-size:18px; max-width:560px; margin:0 0 26px; color:#e6edf5; }
   .cta { display:inline-flex; align-items:center; gap:10px; background:var(--orange); color:#fff; font-weight:800; border:0; border-radius:12px;
     padding:14px 20px; font-size:16px; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.2); }
   .cta:hover { background:#d9640a; }
-  .hero svg.scene { position:absolute; left:0; right:0; bottom:-1px; width:100%; height:130px; z-index:1; }
   .hero .bird { position:absolute; right:8%; top:46px; width:190px; z-index:2; animation:float 4s ease-in-out infinite; filter:drop-shadow(0 14px 18px rgba(0,0,0,.3)); }
   @keyframes float { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-10px) rotate(2deg)} }
   section { padding:46px 0; }
@@ -70,11 +69,6 @@
     <button class="cta" onclick="window.OrangeSabi && OrangeSabi.open()">💬 Praat met Sabi</button>
   </div>
   <img class="bird" src="/widget/sabi.svg" alt="">
-  <svg class="scene" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 80 Q150 40 300 70 T620 60 T900 52 T1200 70 V130 H0Z" fill="#e9a15f" opacity=".5"/>
-    <path d="M0 96 Q200 74 420 92 T820 88 T1200 92 V130 H0Z" fill="#22415e"/>
-    <path d="M0 112 Q240 98 520 110 T1200 108 V130 H0Z" fill="#f7f4f0"/>
-  </svg>
 </div>
 
 <section><div class="wrap">
